@@ -89,7 +89,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
 
 **Goal**: Create the bridge between XKCP's `SHAKE256()` and the xmss-reference `sha_cb_t` callback signature. Lives inside the XKCP fork so downstream consumers don't need their own wrapper.
 
-- [ ] **2.1** Create `lib/high/Keccak/FIPS202/xmss_shake256_wrapper.h`:
+- [x] **2.1** Create `lib/high/Keccak/FIPS202/xmss_shake256_wrapper.h`:
   ```c
   #ifndef XMSS_SHAKE256_WRAPPER_H
   #define XMSS_SHAKE256_WRAPPER_H
@@ -106,7 +106,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
   #endif
   ```
 
-- [ ] **2.2** Create `lib/high/Keccak/FIPS202/xmss_shake256_wrapper.c`:
+- [x] **2.2** Create `lib/high/Keccak/FIPS202/xmss_shake256_wrapper.c`:
   ```c
   #include "SimpleFIPS202.h"
   #include "xmss_shake256_wrapper.h"
@@ -127,7 +127,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
 
 **Goal**: Provide a CMake-based build for the stripped XKCP tree without the XKCBuild XML dependency.
 
-- [ ] **3.1** Create `config.h.in` with content:
+- [x] **3.1** Create `config.h.in` with content:
   ```c
   #ifndef XKCP_CONFIG_H
   #define XKCP_CONFIG_H
@@ -136,7 +136,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
   ```
   *Why*: All high-level Keccak headers `#include "config.h"` — XKCBuild generated it, we provide it via CMake `configure_file`.
 
-- [ ] **3.2** Create root `CMakeLists.txt` with 3 library targets:
+- [x] **3.2** Create root `CMakeLists.txt` with 3 library targets:
   - **`keccakp1600`**: builds `lib/low/KeccakP-1600/plain-64bits/KeccakP-1600-opt64.c` with `-DKeccakP1600_fullUnrolling`
   - **`keccaksponge`**: builds `lib/high/Keccak/KeccakSponge.c`, links `keccakp1600`
   - **`xkcp_shake256`**: builds:
@@ -155,7 +155,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
   ${CMAKE_CURRENT_BINARY_DIR}   # for generated config.h
   ```
 
-- [ ] **3.3** Add `.gitignore` at root:
+- [x] **3.3** Add `.gitignore` at root:
   ```
   build/
   *.o
@@ -170,7 +170,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
 
 **Goal**: Confirm the library compiles and `SHAKE256()` + `xmss_shake256_wrapper()` are callable.
 
-- [ ] **4.1** Create `test_shake256.c` (temporary, deleted after verification):
+- [x] **4.1** Create `test_shake256.c` (temporary, deleted after verification):
   ```c
   #include "SimpleFIPS202.h"
   #include <stdio.h>
@@ -187,16 +187,16 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
   }
   ```
 
-- [ ] **4.2** Run build:
+- [x] **4.2** Run build:
   ```bash
   cmake -B build && cmake --build build -j
   ```
 
-- [ ] **4.3** Verify SHAKE256 output against known test vector:
+- [x] **4.3** Verify SHAKE256 output against known test vector:
   - Empty string SHAKE256(512 bits) = `46b9dd2b0ba88d13233b3feb743eeb243fcd52ea62b81b82b50c27646ed5762fd75dc4ddd8c0f200cb05019d67b592f6fc821c49479ab48640292eacb3b7c4be`
   - First 32 bytes should be: `46b9dd2b0ba88d13233b3feb743eeb24`
 
-- [ ] **4.4** Create `test_wrapper.c` to verify `xmss_shake256_wrapper` produces same output as `SHAKE256` (temporary):
+- [x] **4.4** Create `test_wrapper.c` to verify `xmss_shake256_wrapper` produces same output as `SHAKE256` (temporary):
   ```c
   #include "xmss_shake256_wrapper.h"
   #include <stdio.h>
@@ -210,7 +210,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
   }
   ```
 
-- [ ] **4.5** Delete temporary test files (`test_shake256.c`, `test_wrapper.c`)
+- [x] **4.5** Delete temporary test files (`test_shake256.c`, `test_wrapper.c`)
 
 ---
 
@@ -218,7 +218,7 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
 
 *Depends on: Phase 3 (build system)*
 
-- [ ] **5.1** Update `README.markdown` to reflect stripped scope:
+- [x] **5.1** Update `README.markdown` to reflect stripped scope:
   - Title: "XKCP (Stardome stripped) — Minimal Keccak-p[1600] + SHAKE256"
   - Remove references to Xoodoo, KangarooTwelve, ParallelHash, etc.
   - Add build instructions using CMake

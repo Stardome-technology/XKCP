@@ -7,9 +7,11 @@ add_library(keccakp1600
 )
 target_include_directories(keccakp1600 PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/low/KeccakP-1600/plain-64bits
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/low/KeccakP-1600/plain-64bits/SnP
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/low/KeccakP-1600/common
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/low/common
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/common
+    ${CMAKE_CURRENT_SOURCE_DIR}               # for config.h
 )
 target_compile_definitions(keccakp1600 PRIVATE
     KeccakP1600_fullUnrolling
