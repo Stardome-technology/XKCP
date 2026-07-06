@@ -12,46 +12,46 @@
 
 **Goal**: Remove all XKCP source trees not needed for SHAKE256 on plain-64bit Keccak-p[1600].
 
-- [ ] **1.1** Delete `lib/low/KeccakP-1600/ARM/`
-- [ ] **1.2** Delete `lib/low/KeccakP-1600/ARMv7A-NEON/`
-- [ ] **1.3** Delete `lib/low/KeccakP-1600/ARMv8A/`
-- [ ] **1.4** Delete `lib/low/KeccakP-1600/ARMv8A-SHA3/`
-- [ ] **1.5** Delete `lib/low/KeccakP-1600/AVR8/`
-- [ ] **1.6** Delete `lib/low/KeccakP-1600/AVX2/`
-- [ ] **1.7** Delete `lib/low/KeccakP-1600/AVX512/`
-- [ ] **1.8** Delete `lib/low/KeccakP-1600/XOP/`
-- [ ] **1.9** Delete `lib/low/KeccakP-1600/compact/`
-- [ ] **1.10** Delete `lib/low/KeccakP-1600/plain-32bits-inplace/`
-- [ ] **1.11** Delete `lib/low/KeccakP-1600/ref-32bits/`
-- [ ] **1.12** Delete `lib/low/KeccakP-1600/ref-64bits/`
-- [ ] **1.13** Delete `lib/low/KeccakP-1600/aarch64-dispatch/`
-- [ ] **1.14** Delete `lib/low/KeccakP-1600/x86-64-dispatch/`
-- [ ] **1.15** Delete `lib/low/KeccakP-1600-times2/`
-- [ ] **1.16** Delete `lib/low/KeccakP-1600-times4/`
-- [ ] **1.17** Delete `lib/low/KeccakP-1600-times8/`
-- [ ] **1.18** Delete `lib/low/Xoodoo/`
-- [ ] **1.19** Delete `lib/low/Xoodoo-times4/`
-- [ ] **1.20** Delete `lib/low/Xoodoo-times8/`
-- [ ] **1.21** Delete `lib/low/Xoodoo-times16/`
-- [ ] **1.22** Delete `lib/high/KangarooTwelve/`
-- [ ] **1.23** Delete `lib/high/Kravatte/`
-- [ ] **1.24** Delete `lib/high/TurboSHAKE/`
-- [ ] **1.25** Delete `lib/high/ShakingUpAE/`
-- [ ] **1.26** Delete `lib/high/Xoodyak/`
-- [ ] **1.27** Delete `lib/high/Xoofff/`
-- [ ] **1.28** Delete `lib/high/common/`
-- [ ] **1.29** Delete `Standalone/`
-- [ ] **1.30** Delete `tests/`
-- [ ] **1.31** Delete `util/`
-- [ ] **1.32** Delete `support/`
-- [ ] **1.33** Delete `CI/`
-- [ ] **1.34** Delete `doc/`
-- [ ] **1.35** Delete `.travis.yml`
-- [ ] **1.36** Delete `.github/`
-- [ ] **1.37** Delete `usage-example.md`
-- [ ] **1.38** Delete `Makefile` (root)
-- [ ] **1.39** Delete `Makefile.build`
-- [ ] **1.40** Delete `Makefile.ci`
+- [x] **1.1** Delete `lib/low/KeccakP-1600/ARM/`
+- [x] **1.2** Delete `lib/low/KeccakP-1600/ARMv7A-NEON/`
+- [x] **1.3** Delete `lib/low/KeccakP-1600/ARMv8A/`
+- [x] **1.4** Delete `lib/low/KeccakP-1600/ARMv8A-SHA3/`
+- [x] **1.5** Delete `lib/low/KeccakP-1600/AVR8/`
+- [x] **1.6** Delete `lib/low/KeccakP-1600/AVX2/`
+- [x] **1.7** Delete `lib/low/KeccakP-1600/AVX512/`
+- [x] **1.8** Delete `lib/low/KeccakP-1600/XOP/`
+- [x] **1.9** Delete `lib/low/KeccakP-1600/compact/`
+- [x] **1.10** Delete `lib/low/KeccakP-1600/plain-32bits-inplace/`
+- [x] **1.11** Delete `lib/low/KeccakP-1600/ref-32bits/`
+- [x] **1.12** Delete `lib/low/KeccakP-1600/ref-64bits/`
+- [x] **1.13** Delete `lib/low/KeccakP-1600/aarch64-dispatch/`
+- [x] **1.14** Delete `lib/low/KeccakP-1600/x86-64-dispatch/`
+- [x] **1.15** Delete `lib/low/KeccakP-1600-times2/`
+- [x] **1.16** Delete `lib/low/KeccakP-1600-times4/`
+- [x] **1.17** Delete `lib/low/KeccakP-1600-times8/`
+- [x] **1.18** Delete `lib/low/Xoodoo/`
+- [x] **1.19** Delete `lib/low/Xoodoo-times4/`
+- [x] **1.20** Delete `lib/low/Xoodoo-times8/`
+- [x] **1.21** Delete `lib/low/Xoodoo-times16/`
+- [x] **1.22** Delete `lib/high/KangarooTwelve/`
+- [x] **1.23** Delete `lib/high/Kravatte/`
+- [x] **1.24** Delete `lib/high/TurboSHAKE/`
+- [x] **1.25** Delete `lib/high/ShakingUpAE/`
+- [x] **1.26** Delete `lib/high/Xoodyak/`
+- [x] **1.27** Delete `lib/high/Xoofff/`
+- [x] **1.28** Delete `lib/high/common/`
+- [x] **1.29** Delete `Standalone/`
+- [x] **1.30** Delete `tests/`
+- [x] **1.31** Delete `util/`
+- [x] **1.32** Delete `support/`
+- [x] **1.33** Delete `CI/`
+- [x] **1.34** Delete `doc/`
+- [x] **1.35** Delete `.travis.yml`
+- [x] **1.36** Delete `.github/`
+- [x] **1.37** Delete `usage-example.md`
+- [x] **1.38** Delete `Makefile` (root)
+- [x] **1.39** Delete `Makefile.build`
+- [x] **1.40** Delete `Makefile.ci`
 
 **Phase 1 verification**: Run `git status` to confirm only these files remain in the tree:
 ```
