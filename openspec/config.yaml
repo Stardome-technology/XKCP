@@ -1,0 +1,13 @@
+schema: spec-driven
+
+# Project context — shown to AI when creating artifacts
+context: |
+  Tech stack: C (C11+), Makefile (custom XML-based XKCBuild system), CMake-compatible source layout
+  Repository: https://github.com/Stardome-technology/XKCP.git (Stardome fork)
+  Branch strategy: stardome-stripped branch = stripped-down XKCP with only Keccak-p[1600] + SHAKE256 + SHA3-256
+  Purpose: Provide a lightweight Keccak code package (XKCP) for XMSS signing, focusing on:
+    - SHAKE256 (XOF, used by XMSS-SHAKE_* and XMSSMT-SHAKE_* OIDs)
+    - SHA3-256 (future use)
+    - Minimal footprint — no Xoodoo, no ParallelHash, no KangarooTwelve
+  Integration target: Replaces current SHA-256 callback in xmss-reference/hash.c via a SHAKE256 wrapper
+  Conventions: Keep XKCBuild XML build description, add plain-CMake alternative build for easy integration
