@@ -1,8 +1,77 @@
-<img src="doc/logo/XKCP-Anna-banner.svg" width="60%" />
+# XKCP (Stardome stripped) — Minimal Keccak-p[1600] + SHAKE256
 
-# What is the XKCP?
+This is a stripped-down fork of [XKCP](https://github.com/XKCP/XKCP) (eXtended
+Keccak Code Package) retaining only the components needed for SHAKE256 and
+SHA3-256 hashing using the plain 64-bit Keccak-p[1600] permutation.
 
-The **eXtended Keccak Code Package** (or the **Xoodoo and Keccak Code Package**, in both cases abbreviated as **XKCP**) is a repository that gathers different free and open-source implementations of the cryptographic schemes defined by the Keccak team.
+## Components included
+
+- **Keccak-p[1600]** — plain 64-bit implementation (full unrolling)
+- **KeccakSponge** — sponge construction wrapper
+- **FIPS202** — SHAKE128, SHAKE256, SHA3-224, SHA3-256, SHA3-384, SHA3-512
+- **XMSS wrapper** — `xmss_shake256_wrapper()` matching `sha_cb_t` signature
+
+## Components removed
+
+All other permutations (AVX2, AVX512, ARM NEON, ARMv8A-SHA3, AVR8, XOP,
+compact, 32-bit, reference), parallel Keccak implementations, Xoodoo family,
+KangarooTwelve, Kravatte, TurboSHAKE, and all other high-level constructs.
+
+## Build
+
+Using CMake (cross-platform, no XKCBuild dependency):
+
+```bash
+cmake -B build
+cmake --build build -j
+```
+
+Three library targets are produced:
+
+| Target | Description |
+|---|---|
+| `keccakp1600` | Keccak-p[1600] permutation (plain 64-bit) |
+| `keccaksponge` | Sponge construction (depends on keccakp1600) |
+| `xkcp_shake256` | FIPS202 + XMSS wrapper (depends on keccaksponge) |
+
+## API reference
+
+### SHAKE256 (XOF)
+
+```c
+#include "SimpleFIPS202.h"
+
+// One-shot SHAKE256: absorb `input` (inputByteLen bytes), squeeze `outputByteLen` bytes
+int SHAKE256(uint8_t* output, size_t outputByteLen, const uint8_t* input, size_t inputByteLen);
+```
+
+### XMSS wrapper
+
+```c
+#include "xmss_shake256_wrapper.h"
+
+// Matches xmss-reference sha_cb_t signature: fixed 32-byte output
+int xmss_shake256_wrapper(const unsigned char *in, unsigned long long inlen, unsigned char *out);
+```
+
+### Incremental hashing
+
+```c
+#include "KeccakHash.h"
+Keccak_HashInstance instance;
+Keccak_HashInitialize_SHAKE256(&instance);
+Keccak_HashUpdate(&instance, input, inputBitLen);
+Keccak_HashFinal(&instance, output);
+Keccak_HashSqueeze(&instance, output, outputByteLen);
+```
+
+## License
+
+The Keccak code is in the public domain (CC0). See `LICENSE`.
+
+## Upstream
+
+Original full XKCP repository: https://github.com/XKCP/XKCP
 This includes the [Keccak sponge function family](https://keccak.team/keccak.html)
 and closely related variants, such as
 
