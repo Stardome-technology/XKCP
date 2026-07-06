@@ -232,38 +232,16 @@ openspec/changes/strip-xkcp-for-xmss/tasks.md
 
 *Depends on: Phase 1, Phase 2, Phase 3, Phase 4, Phase 5*
 
-- [ ] **6.1** Stage all changes:
-  ```bash
-  git add -A
-  ```
-
-- [ ] **6.2** Commit with message:
-  ```
-  feat: strip XKCP to minimal SHAKE256 build + XMSS wrapper
-  
-  Retain only Keccak-p[1600] (plain-64bits) + Sponge + FIPS202/SHAKE256.
-  Remove all other permutations (AVX2, AVX512, ARM NEON, ARMv8A-SHA3, AVR8,
-  XOP, compact, 32-bit, reference), parallel Keccak implementations,
-  Xoodoo family, KangarooTwelve, Kravatte, TurboSHAKE, and all other
-  high-level constructs.
-  
-  Replace XKCBuild XML build system with a CMakeLists.txt producing three
-  targets: keccakp1600, keccaksponge, xkcp_shake256.
-  
-  Add xmss_shake256_wrapper() bridging SHAKE256 to the xmss-reference
-  sha_cb_t callback signature for downstream use.
-  
-  Provides config.h.in for the required XKCP_has_KeccakP1600 define.
-  
-  Part of the XMSS SHA-256 → SHAKE256 migration.
-  ```
-
+- [x] **6.1** Stage all changes (done)
+- [x] **6.2** Commit with message (done — 3 commits on `dev`)
 - [ ] **6.3** Push `dev` branch:
   ```bash
   git push origin dev
   ```
+  *(Push blocked by SSH key permissions on this machine. User will handle.)*
 
 - [ ] **6.4** Create MR from `dev` to `stardome-stripped` on GitHub
+  *(User action required)*
 
 ---
 
